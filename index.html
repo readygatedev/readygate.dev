@@ -293,7 +293,7 @@
         <details><summary>I'm not technical. Can I use it?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. You talk to it in plain English inside Claude Code, Anthropic's AI assistant. Installing takes one command, and <code>/pm-init</code> sets up the rest by asking you a few questions.</p></details>
         <details><summary>What do I need?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Claude Code (with a paid Claude plan or an API key), git and python3. For Pro screenshots: Chrome.</p></details>
         <details><summary>What does it cost to run?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>It runs on your own Claude Code plan. On API pricing, a feature from idea to tickets typically costs $1–4.</p></details>
-        <details><summary>How do I get Pro after paying?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The GitHub account you entered is invited to the private <code>readygatedev/readygate-pro</code> repository automatically. Accept the invite from your GitHub notifications or email, then install it with one command.</p></details>
+        <details><summary>How do I get Pro after paying?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The GitHub account you entered is invited to the private <code>readygate-pm/readygate-pro</code> repository automatically. Accept the invite from your GitHub notifications or email, then install it with one command.</p></details>
         <details><summary>Can I use it at work?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. The license covers personal and commercial work, for employers and clients. One license per person using it. Everything it helps you write belongs to you.</p></details>
         <details><summary>Does it change my code or send it anywhere?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>It never changes your product code. ReadyGate has no servers of its own: it runs inside Claude Code on your machine, so your code is handled exactly as Claude Code handles it.</p></details>
         <details><summary>Can I get a refund?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes, within 14 days. See the <a href="refunds.html">refund policy</a>. A refund ends the license and repository access.</p></details>
@@ -421,9 +421,9 @@
       eventCallback: (e) => {
         if (e.name === "checkout.completed") {
           note.className = "buy-note done";
-          note.innerHTML = "Thank you! Your GitHub account has been invited to <b>readygatedev/readygate-pro</b>. " +
+          note.innerHTML = "Thank you! Your GitHub account has been invited to <b>readygate-pm/readygate-pro</b>. " +
             "Accept the invite from your GitHub notifications or email, then install with " +
-            "<code>/plugin install readygate-pro --marketplace readygatedev/readygate-pro</code>. " +
+            "<code>/plugin install readygate-pro --marketplace readygate-pm/readygate-pro</code>. " +
             "No invite within an hour? Email <a href=\"mailto:hello@readygate.dev\">hello@readygate.dev</a>.";
         }
       }
