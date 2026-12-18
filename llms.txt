@@ -6,7 +6,7 @@
 
 - In: a feature idea in plain language, plus the product's code repository (read-only), or a product brief when there is no code yet.
 - Out: a fit verdict (Already exists / Fits / Fits, with changes / Doesn't fit as described / Blocked), the list of open product decisions, then ticket files with a user story, scope, numbered business rules (BR-01…), Given/When/Then acceptance criteria (AC-01…), a happy path and dev notes.
-- Tickets are Markdown files in `pm/tickets/<feature>/`. The ticket language is configurable (`language` in `pm.config.yaml`).
+- Tickets are Markdown files in `pm/tickets/<feature>/`. Tickets are written in English, with fixed English section headings.
 
 ## Commands
 
