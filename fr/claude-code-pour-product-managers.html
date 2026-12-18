@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un product manager peut-il utiliser Claude Code ? · ReadyGate</title>
+<meta name="description" content="Oui. Claude Code tourne dans un terminal, mais un PM peut l&#x27;utiliser en langage courant pour lire le code du produit, vérifier une idée et écrire des tickets. Ce qu&#x27;il faut et comment démarrer.">
+<link rel="canonical" href="https://readygate.dev/fr/claude-code-pour-product-managers.html">
+<link rel="alternate" hreflang="en" href="https://readygate.dev/claude-code-for-product-managers.html">
+<link rel="alternate" hreflang="fr" href="https://readygate.dev/fr/claude-code-pour-product-managers.html">
+<link rel="alternate" hreflang="x-default" href="https://readygate.dev/claude-code-for-product-managers.html">
+<meta property="og:title" content="Un product manager peut-il utiliser Claude Code ?">
+<meta property="og:description" content="Oui. Claude Code tourne dans un terminal, mais un PM peut l&#x27;utiliser en langage courant pour lire le code du produit, vérifier une idée et écrire des tickets. Ce qu&#x27;il faut et comment démarrer.">
+<meta property="og:url" content="https://readygate.dev/fr/claude-code-pour-product-managers.html">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#FBFCFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#071417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-head scrolled">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../icon.png" alt="">ReadyGate</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#how" class="hide-sm">Fonctionnement</a>
+      <a href="../index.html#pricing">Tarifs</a>
+      <a href="../claude-code-for-product-managers.html" hreflang="en" lang="en">English</a>
+      <a class="btn btn-primary" href="../index.html#pricing">Pro</a>
+    </nav>
+  </div>
+</header>
+<main class="legal guide">
+<article>
+<h1>Un product manager peut-il utiliser Claude Code ?</h1>
+<p class="updated">Mis à jour le 18 décembre 2026</p>
+<p class="answer">Oui. Claude Code est l'assistant IA d'Anthropic qui tourne dans un terminal, à côté du code, et on lui parle en langage courant, en français aussi. Un product manager peut s'en servir pour savoir comment le produit fonctionne aujourd'hui, vérifier si une idée colle, et écrire des tickets, sans toucher au code.</p>
+
+<h2>Ce qu'il vous faut</h2>
+<ul>
+<li>Claude Code, avec un abonnement Claude payant ou une clé API.</li>
+<li>Une copie du dépôt de votre produit sur votre machine (un développeur peut vous aider, c'est un simple <code>git clone</code>), ou seulement un brief produit s'il n'y a pas encore de code.</li>
+<li>git et python3, déjà présents sur la plupart des machines de développement.</li>
+</ul>
+
+<h2>Ce qu'un PM peut lui demander</h2>
+<ul>
+<li>« Comment se passe le paiement aujourd'hui quand une carte est refusée ? » La réponse arrive en clair, avec les fichiers exacts qu'il a lus.</li>
+<li>« Les vendeurs peuvent-ils voir pourquoi un virement a échoué ? » Vous obtenez un verdict : existe déjà, colle, colle avec des changements, ne colle pas, ou bloqué.</li>
+<li>« Rédige les tickets. » Vous obtenez des user stories avec règles métier et critères d'acceptation Given/When/Then.</li>
+</ul>
+
+<h2>Le risque : il devine</h2>
+<p>Par défaut, un assistant IA comble les trous de votre spec avec des inventions plausibles. Pour un PM, c'est le pire scénario : des tickets qui ont l'air finis mais qui contiennent des décisions produit que personne n'a prises.</p>
+<p>ReadyGate est un plugin gratuit pour Claude Code qui ajoute des garde-fous contre ça. Il n'écrit aucun ticket tant qu'une décision produit reste ouverte, et chaque affirmation sur le code cite le fichier et la ligne lus. Le dépôt produit reste en lecture seule : ni commit, ni branche, ni modification.</p>
+<div class="frag"><header><h3>Extrait d'un vrai passage sur le projet de démo (en anglais)</h3><p>La question portait sur les virements échoués. En lisant le code des virements, il a trouvé ceci.</p></header><div class="out">The Payout run doesn't check the Seller at all. Setting <span class="ref">status: "suspended"</span> doesn't stop their payouts (<span class="ref">sellers.ts:14-20</span>). So suspended Sellers are still being paid today.</div></div>
+
+<h2>Démarrer en cinq minutes</h2>
+<ol>
+<li>Ouvrez Claude Code et lancez <code>/plugin install readygate --marketplace readygatedev/readygate</code>.</li>
+<li>Lancez <code>/pm-init</code> dans le dossier qui contient votre dépôt. Il détecte ce qu'il peut et vous demande le reste.</li>
+<li>Essayez <code>/pm-discover</code> suivi d'une idée, avec vos propres mots.</li>
+</ol>
+<p>Envie de tester avant de l'utiliser sur votre produit ? Le <a href="https://github.com/readygatedev/readygate">README sur GitHub</a> contient un projet de démo qui s'installe avec un seul script.</p>
+
+</article>
+<section class="closer guide-closer">
+  <h2>Essayez-le sur le projet de démo</h2>
+  <p>Le plugin gratuit s'installe en une commande. Pro ajoute l'envoi vers votre outil de tickets, le prototype et la revue, pour 49 $ en une fois.</p>
+  <div class="actions">
+    <a class="btn btn-on btn-lg" href="https://github.com/readygatedev/readygate">Installer (gratuit)</a>
+    <a class="btn btn-line btn-lg" href="../index.html#pricing">Pro · 49 $</a>
+  </div>
+</section>
+<nav class="related" aria-label="Questions liées">
+<h2>Questions liées</h2>
+<ul><li><a href="../fr/ecrire-des-tickets-prets-pour-les-developpeurs.html">Comment écrire des tickets que les développeurs ne renvoient pas ?</a></li><li><a href="../fr/criteres-d-acceptation-given-when-then.html">Comment écrire des critères d&#x27;acceptation Given/When/Then testables ?</a></li><li><a href="../fr/verifier-une-fonctionnalite-dans-le-code.html">Comment vérifier qu&#x27;une fonctionnalité colle au code existant ?</a></li><li><a href="../fr/faq.html">ReadyGate : questions et réponses</a></li></ul>
+</nav>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="../index.html"><img src="../icon.png" alt="">ReadyGate</a>
+      <p>© 2026 Ayoub Ben Thabet · <a href="mailto:hello@readygate.dev">hello@readygate.dev</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/readygatedev/readygate">GitHub</a>
+      <a href="../fr/faq.html">FAQ</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../refunds.html">Refunds</a>
+      <a href="../privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0028ed76fff44335a7843c772f179ddd"}'></script>
+</body>
+</html>

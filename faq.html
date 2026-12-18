@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReadyGate: questions and answers · ReadyGate</title>
+<meta name="description" content="ReadyGate FAQ: a Claude Code plugin for product managers. Inputs, outputs, requirements, price ($49 one-time Pro, free core), privacy and languages.">
+<link rel="canonical" href="https://readygate.dev/faq.html">
+<link rel="alternate" hreflang="en" href="https://readygate.dev/faq.html">
+<link rel="alternate" hreflang="fr" href="https://readygate.dev/fr/faq.html">
+<link rel="alternate" hreflang="x-default" href="https://readygate.dev/faq.html">
+<meta property="og:title" content="ReadyGate: questions and answers">
+<meta property="og:description" content="ReadyGate FAQ: a Claude Code plugin for product managers. Inputs, outputs, requirements, price ($49 one-time Pro, free core), privacy and languages.">
+<meta property="og:url" content="https://readygate.dev/faq.html">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#FBFCFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#071417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What is ReadyGate?", "acceptedAnswer": {"@type": "Answer", "text": "ReadyGate is a plugin for Claude Code, Anthropic's AI coding assistant, made for product managers. It checks a feature idea against the real codebase, asks the PM only the product questions they must answer, then writes Markdown tickets developers can build and QA can test."}}, {"@type": "Question", "name": "What goes in, and what comes out?", "acceptedAnswer": {"@type": "Answer", "text": "In: your idea in plain words, plus your product's code (or a product brief if there is no code yet). Out: a fit verdict, a list of open decisions, and then Markdown ticket files with a user story, scope, numbered business rules, Given/When/Then acceptance criteria, a happy path and dev notes."}}, {"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Product managers and product owners of any technical level, including PMs who have never used a terminal. You type in plain English; the setup command asks you what it can't detect."}}, {"@type": "Question", "name": "What do I need to run it?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Code with a paid Claude plan or an API key, git and python3. Pro's screenshot features also need Chrome."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The core plugin is free and open source under the MIT license. ReadyGate Pro is $49 once, per person, with updates for versions 0.x and 1.x. It runs on your own Claude Code plan; on API pricing a feature from idea to tickets typically costs $1 to $4, and a single fit check about $0.30 to $0.70."}}, {"@type": "Question", "name": "What does Pro add?", "acceptedAnswer": {"@type": "Answer", "text": "Pushing tickets to Jira, Linear or GitHub Issues after a dry run you approve; a board view of tickets out of sync with the tracker; a prototype loop with screenshots; an A to D review of shipped code against each ticket's rules; and hooks that enforce the gates."}}, {"@type": "Question", "name": "Does it change my code or send it anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. It never changes your product code: the product repository stays read-only, with no commits, branches or edits. ReadyGate has no servers and sends nothing to its maker. It runs inside Claude Code on your machine, so your code is handled exactly as Claude Code handles it, under Anthropic's terms."}}, {"@type": "Question", "name": "Can it write tickets in French or another language?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The ticket language is a setting (language) in the pm.config.yaml file that /pm-init writes."}}, {"@type": "Question", "name": "How is it different from asking ChatGPT or Claude to write a ticket?", "acceptedAnswer": {"@type": "Answer", "text": "A plain assistant fills gaps with plausible guesses. ReadyGate reads the real code first, cites the file and line behind every claim, checks your team's standing decisions, and refuses to write a ticket while a product decision is still open."}}, {"@type": "Question", "name": "Does it work with no code yet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. /pm-new turns an idea into a product brief, /pm-backlog splits the first version into features in build order, and /pm-ticket writes tickets grounded in the brief instead of code."}}, {"@type": "Question", "name": "How do I get Pro after paying?", "acceptedAnswer": {"@type": "Answer", "text": "Pro is delivered as access to a private GitHub repository. Enter your GitHub username at checkout; that account is invited automatically, then you install Pro with one command. Payment is handled by Paddle. Refunds are available within 14 days and end the license."}}]}</script>
+</head>
+<body>
+<header class="site-head scrolled">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="icon.png" alt="">ReadyGate</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#how" class="hide-sm">How it works</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="fr/faq.html" hreflang="fr" lang="fr">Français</a>
+      <a class="btn btn-primary" href="index.html#pricing">Get Pro</a>
+    </nav>
+  </div>
+</header>
+<main class="legal guide">
+<article>
+<h1>ReadyGate: questions and answers</h1>
+<p class="updated">Last updated: 18 December 2026</p>
+<p class="answer">Short, factual answers about ReadyGate: what it does, what it needs, what it costs and what happens to your code.</p>
+<h2>What is ReadyGate?</h2>
+<p>ReadyGate is a plugin for Claude Code, Anthropic&#x27;s AI coding assistant, made for product managers. It checks a feature idea against the real codebase, asks the PM only the product questions they must answer, then writes Markdown tickets developers can build and QA can test.</p>
+<h2>What goes in, and what comes out?</h2>
+<p>In: your idea in plain words, plus your product&#x27;s code (or a product brief if there is no code yet). Out: a fit verdict, a list of open decisions, and then Markdown ticket files with a user story, scope, numbered business rules, Given/When/Then acceptance criteria, a happy path and dev notes.</p>
+<h2>Who is it for?</h2>
+<p>Product managers and product owners of any technical level, including PMs who have never used a terminal. You type in plain English; the setup command asks you what it can&#x27;t detect.</p>
+<h2>What do I need to run it?</h2>
+<p>Claude Code with a paid Claude plan or an API key, git and python3. Pro&#x27;s screenshot features also need Chrome.</p>
+<h2>How much does it cost?</h2>
+<p>The core plugin is free and open source under the MIT license. ReadyGate Pro is $49 once, per person, with updates for versions 0.x and 1.x. It runs on your own Claude Code plan; on API pricing a feature from idea to tickets typically costs $1 to $4, and a single fit check about $0.30 to $0.70.</p>
+<h2>What does Pro add?</h2>
+<p>Pushing tickets to Jira, Linear or GitHub Issues after a dry run you approve; a board view of tickets out of sync with the tracker; a prototype loop with screenshots; an A to D review of shipped code against each ticket&#x27;s rules; and hooks that enforce the gates.</p>
+<h2>Does it change my code or send it anywhere?</h2>
+<p>No. It never changes your product code: the product repository stays read-only, with no commits, branches or edits. ReadyGate has no servers and sends nothing to its maker. It runs inside Claude Code on your machine, so your code is handled exactly as Claude Code handles it, under Anthropic&#x27;s terms.</p>
+<h2>Can it write tickets in French or another language?</h2>
+<p>Yes. The ticket language is a setting (language) in the pm.config.yaml file that /pm-init writes.</p>
+<h2>How is it different from asking ChatGPT or Claude to write a ticket?</h2>
+<p>A plain assistant fills gaps with plausible guesses. ReadyGate reads the real code first, cites the file and line behind every claim, checks your team&#x27;s standing decisions, and refuses to write a ticket while a product decision is still open.</p>
+<h2>Does it work with no code yet?</h2>
+<p>Yes. /pm-new turns an idea into a product brief, /pm-backlog splits the first version into features in build order, and /pm-ticket writes tickets grounded in the brief instead of code.</p>
+<h2>How do I get Pro after paying?</h2>
+<p>Pro is delivered as access to a private GitHub repository. Enter your GitHub username at checkout; that account is invited automatically, then you install Pro with one command. Payment is handled by Paddle. Refunds are available within 14 days and end the license.</p>
+</article>
+<section class="closer guide-closer">
+  <h2>Try it on the demo project</h2>
+  <p>The free plugin installs with one command. Pro adds the tracker, prototype and review steps for $49, once.</p>
+  <div class="actions">
+    <a class="btn btn-on btn-lg" href="https://github.com/readygatedev/readygate">Install free</a>
+    <a class="btn btn-line btn-lg" href="index.html#pricing">Get Pro · $49</a>
+  </div>
+</section>
+<nav class="related" aria-label="Related questions">
+<h2>Related questions</h2>
+<ul><li><a href="claude-code-for-product-managers.html">Can a product manager use Claude Code?</a></li><li><a href="write-tickets-developers-can-build.html">How do I write tickets developers don&#x27;t send back?</a></li><li><a href="acceptance-criteria-given-when-then.html">How do I write Given/When/Then acceptance criteria QA can test?</a></li><li><a href="check-a-feature-against-the-codebase.html">How can a PM check if a feature fits the existing code?</a></li></ul>
+</nav>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html"><img src="icon.png" alt="">ReadyGate</a>
+      <p>© 2026 Ayoub Ben Thabet · <a href="mailto:hello@readygate.dev">hello@readygate.dev</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/readygatedev/readygate">GitHub</a>
+      <a href="faq.html">FAQ</a>
+      <a href="terms.html">Terms</a>
+      <a href="refunds.html">Refunds</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0028ed76fff44335a7843c772f179ddd"}'></script>
+</body>
+</html>

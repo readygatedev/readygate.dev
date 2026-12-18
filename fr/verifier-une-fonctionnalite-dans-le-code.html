@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment vérifier qu&#x27;une fonctionnalité colle au code existant ? · ReadyGate</title>
+<meta name="description" content="Avant d&#x27;écrire une spec, demandez à un agent IA qui lit le code un verdict : existe déjà, colle, colle avec des changements, ne colle pas, ou bloqué. Comment faire sans être technique.">
+<link rel="canonical" href="https://readygate.dev/fr/verifier-une-fonctionnalite-dans-le-code.html">
+<link rel="alternate" hreflang="en" href="https://readygate.dev/check-a-feature-against-the-codebase.html">
+<link rel="alternate" hreflang="fr" href="https://readygate.dev/fr/verifier-une-fonctionnalite-dans-le-code.html">
+<link rel="alternate" hreflang="x-default" href="https://readygate.dev/check-a-feature-against-the-codebase.html">
+<meta property="og:title" content="Comment vérifier qu&#x27;une fonctionnalité colle au code existant ?">
+<meta property="og:description" content="Avant d&#x27;écrire une spec, demandez à un agent IA qui lit le code un verdict : existe déjà, colle, colle avec des changements, ne colle pas, ou bloqué. Comment faire sans être technique.">
+<meta property="og:url" content="https://readygate.dev/fr/verifier-une-fonctionnalite-dans-le-code.html">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#FBFCFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#071417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-head scrolled">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../icon.png" alt="">ReadyGate</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#how" class="hide-sm">Fonctionnement</a>
+      <a href="../index.html#pricing">Tarifs</a>
+      <a href="../check-a-feature-against-the-codebase.html" hreflang="en" lang="en">English</a>
+      <a class="btn btn-primary" href="../index.html#pricing">Pro</a>
+    </nav>
+  </div>
+</header>
+<main class="legal guide">
+<article>
+<h1>Comment vérifier qu&#x27;une fonctionnalité colle au code existant ?</h1>
+<p class="updated">Mis à jour le 18 décembre 2026</p>
+<p class="answer">Faites lire le code concerné, par quelqu'un ou par un outil, et obtenez un verdict clair avant d'écrire la spec : la fonctionnalité existe déjà, elle colle, elle colle avec des changements, elle ne colle pas telle que décrite, ou elle est bloquée par une décision déjà prise par l'équipe. Avec Claude Code, un PM peut obtenir ce verdict seul, en langage courant.</p>
+
+<h2>Pourquoi vérifier avant d'écrire</h2>
+<p>Une spec écrite sans regarder le code décrit le produit que vous imaginez. Les développeurs passent alors l'atelier d'affinage à expliquer le produit qui existe vraiment, et le ticket vous revient. Une vérification en amont transforme cet atelier en simple validation.</p>
+
+<h2>Ce qu'une bonne vérification vous dit</h2>
+<ul>
+<li>Un verdict en une ligne, pour savoir si vous continuez.</li>
+<li>Comment ça marche aujourd'hui, en clair.</li>
+<li>D'où vient l'affirmation : le fichier et la ligne lus, pour qu'un développeur vérifie en quelques secondes.</li>
+<li>Les problèmes à côté de celui que vous avez posé. Ils comptent souvent plus.</li>
+</ul>
+<div class="frag"><header><h3>Un problème à côté de la question posée (en anglais)</h3><p>Le PM demandait si les vendeurs voient pourquoi un virement a échoué. La vérification a trouvé ceci dans le code des virements.</p></header><div class="out">The Payout run doesn't check the Seller at all. Setting <span class="ref">status: "suspended"</span> doesn't stop their payouts (<span class="ref">sellers.ts:14-20</span>). So suspended Sellers are still being paid today.</div></div>
+
+<h2>Les décisions déjà prises par l'équipe</h2>
+<p>Certaines idées ne butent pas sur le code mais sur une décision : « les virements sont hebdomadaires, c'est la finance qui décide ». ReadyGate les garde dans un fichier <code>pm/DECISIONS.md</code> et y confronte chaque idée.</p>
+<div class="frag"><header><h3>Bloqué par une décision existante (en anglais)</h3><p>Face à une demande de virement anticipé, il a d'abord vérifié le fichier des décisions.</p></header><div class="out"><b>Blocked.</b> <span class="ref">pm/DECISIONS.md</span> says the payout run is weekly, Monday 06:00 UTC, a Finance decision. An early payout changes exactly that.</div></div>
+
+<h2>Comment en lancer une</h2>
+<ol>
+<li>Installez le plugin gratuit dans Claude Code : <code>/plugin install readygate --marketplace readygatedev/readygate</code></li>
+<li>Lancez <code>/pm-init</code> une fois, dans le dossier du dépôt produit.</li>
+<li>Lancez <code>/pm-discover</code> suivi de votre idée avec vos mots, par exemple <code>/pm-discover Les vendeurs peuvent-ils voir pourquoi un virement a échoué ?</code></li>
+</ol>
+<p>Une vérification coûte environ 0,30 à 0,70 $ au tarif API, ou est prise sur votre abonnement Claude. Elle lit votre code sans jamais le modifier. Pas encore de code ? Elle vérifie l'idée par rapport à votre brief produit.</p>
+
+</article>
+<section class="closer guide-closer">
+  <h2>Essayez-le sur le projet de démo</h2>
+  <p>Le plugin gratuit s'installe en une commande. Pro ajoute l'envoi vers votre outil de tickets, le prototype et la revue, pour 49 $ en une fois.</p>
+  <div class="actions">
+    <a class="btn btn-on btn-lg" href="https://github.com/readygatedev/readygate">Installer (gratuit)</a>
+    <a class="btn btn-line btn-lg" href="../index.html#pricing">Pro · 49 $</a>
+  </div>
+</section>
+<nav class="related" aria-label="Questions liées">
+<h2>Questions liées</h2>
+<ul><li><a href="../fr/claude-code-pour-product-managers.html">Un product manager peut-il utiliser Claude Code ?</a></li><li><a href="../fr/ecrire-des-tickets-prets-pour-les-developpeurs.html">Comment écrire des tickets que les développeurs ne renvoient pas ?</a></li><li><a href="../fr/criteres-d-acceptation-given-when-then.html">Comment écrire des critères d&#x27;acceptation Given/When/Then testables ?</a></li><li><a href="../fr/faq.html">ReadyGate : questions et réponses</a></li></ul>
+</nav>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="../index.html"><img src="../icon.png" alt="">ReadyGate</a>
+      <p>© 2026 Ayoub Ben Thabet · <a href="mailto:hello@readygate.dev">hello@readygate.dev</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/readygatedev/readygate">GitHub</a>
+      <a href="../fr/faq.html">FAQ</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../refunds.html">Refunds</a>
+      <a href="../privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0028ed76fff44335a7843c772f179ddd"}'></script>
+</body>
+</html>

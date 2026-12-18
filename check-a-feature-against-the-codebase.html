@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How can a PM check if a feature fits the existing code? · ReadyGate</title>
+<meta name="description" content="Before writing a spec, ask an AI agent that reads the code for a verdict: already exists, fits, fits with changes, doesn&#x27;t fit, or blocked. Here&#x27;s how, without being technical.">
+<link rel="canonical" href="https://readygate.dev/check-a-feature-against-the-codebase.html">
+<link rel="alternate" hreflang="en" href="https://readygate.dev/check-a-feature-against-the-codebase.html">
+<link rel="alternate" hreflang="fr" href="https://readygate.dev/fr/verifier-une-fonctionnalite-dans-le-code.html">
+<link rel="alternate" hreflang="x-default" href="https://readygate.dev/check-a-feature-against-the-codebase.html">
+<meta property="og:title" content="How can a PM check if a feature fits the existing code?">
+<meta property="og:description" content="Before writing a spec, ask an AI agent that reads the code for a verdict: already exists, fits, fits with changes, doesn&#x27;t fit, or blocked. Here&#x27;s how, without being technical.">
+<meta property="og:url" content="https://readygate.dev/check-a-feature-against-the-codebase.html">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#FBFCFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#071417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head scrolled">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="icon.png" alt="">ReadyGate</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#how" class="hide-sm">How it works</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="fr/verifier-une-fonctionnalite-dans-le-code.html" hreflang="fr" lang="fr">Français</a>
+      <a class="btn btn-primary" href="index.html#pricing">Get Pro</a>
+    </nav>
+  </div>
+</header>
+<main class="legal guide">
+<article>
+<h1>How can a PM check if a feature fits the existing code?</h1>
+<p class="updated">Last updated: 18 December 2026</p>
+<p class="answer">Have someone, or something, read the code that the feature touches and give you a clear verdict before you write the spec: it already exists, it fits, it fits with changes, it doesn't fit as described, or it's blocked by a decision your team already made. With Claude Code, a PM can get that verdict alone, in plain English.</p>
+
+<h2>Why check before writing</h2>
+<p>A spec written without looking at the code describes the product you imagine. Developers then spend the refinement meeting explaining the product that actually exists, and the ticket goes back to you. A fit check up front turns that meeting into a confirmation.</p>
+
+<h2>What a useful fit check tells you</h2>
+<ul>
+<li>A verdict in one line, so you know whether to continue.</li>
+<li>How it works today, in plain language.</li>
+<li>Where that claim comes from: the file and line it read, so a developer can verify it in seconds.</li>
+<li>Problems next to the one you asked about. They often matter more.</li>
+</ul>
+<div class="frag"><header><h3>A problem next to the one asked about</h3><p>The PM asked whether Sellers can see why a payout failed. The check found this in the payout code.</p></header><div class="out">The Payout run doesn't check the Seller at all. Setting <span class="ref">status: "suspended"</span> doesn't stop their payouts (<span class="ref">sellers.ts:14-20</span>). So suspended Sellers are still being paid today.</div></div>
+
+<h2>Decisions your team already made</h2>
+<p>Some ideas don't fail on code, they fail on a decision: "payouts are weekly, Finance owns that". ReadyGate keeps those in a <code>pm/DECISIONS.md</code> file and checks every idea against it.</p>
+<div class="frag"><header><h3>Blocked by a standing decision</h3><p>Asked for an early payout, it checked the decisions file first.</p></header><div class="out"><b>Blocked.</b> <span class="ref">pm/DECISIONS.md</span> says the payout run is weekly, Monday 06:00 UTC, a Finance decision. An early payout changes exactly that.</div></div>
+
+<h2>How to run one</h2>
+<ol>
+<li>Install the free plugin in Claude Code: <code>/plugin install readygate --marketplace readygatedev/readygate</code></li>
+<li>Run <code>/pm-init</code> once, in the folder with your product repository.</li>
+<li>Run <code>/pm-discover</code> and your idea in your own words, for example <code>/pm-discover Can Sellers see why a payout failed?</code></li>
+</ol>
+<p>A fit check costs about $0.30 to $0.70 on API pricing, or comes out of your Claude plan. It reads your code and never changes it. No code yet? It checks the idea against your product brief instead.</p>
+
+</article>
+<section class="closer guide-closer">
+  <h2>Try it on the demo project</h2>
+  <p>The free plugin installs with one command. Pro adds the tracker, prototype and review steps for $49, once.</p>
+  <div class="actions">
+    <a class="btn btn-on btn-lg" href="https://github.com/readygatedev/readygate">Install free</a>
+    <a class="btn btn-line btn-lg" href="index.html#pricing">Get Pro · $49</a>
+  </div>
+</section>
+<nav class="related" aria-label="Related questions">
+<h2>Related questions</h2>
+<ul><li><a href="claude-code-for-product-managers.html">Can a product manager use Claude Code?</a></li><li><a href="write-tickets-developers-can-build.html">How do I write tickets developers don&#x27;t send back?</a></li><li><a href="acceptance-criteria-given-when-then.html">How do I write Given/When/Then acceptance criteria QA can test?</a></li><li><a href="faq.html">ReadyGate: questions and answers</a></li></ul>
+</nav>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html"><img src="icon.png" alt="">ReadyGate</a>
+      <p>© 2026 Ayoub Ben Thabet · <a href="mailto:hello@readygate.dev">hello@readygate.dev</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/readygatedev/readygate">GitHub</a>
+      <a href="faq.html">FAQ</a>
+      <a href="terms.html">Terms</a>
+      <a href="refunds.html">Refunds</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0028ed76fff44335a7843c772f179ddd"}'></script>
+</body>
+</html>

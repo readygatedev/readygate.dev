@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do I write tickets developers don&#x27;t send back? · ReadyGate</title>
+<meta name="description" content="Tickets come back when they hide an open product decision or describe a product that doesn&#x27;t match the code. Close both gaps before writing. Checklist and example inside.">
+<link rel="canonical" href="https://readygate.dev/write-tickets-developers-can-build.html">
+<link rel="alternate" hreflang="en" href="https://readygate.dev/write-tickets-developers-can-build.html">
+<link rel="alternate" hreflang="fr" href="https://readygate.dev/fr/ecrire-des-tickets-prets-pour-les-developpeurs.html">
+<link rel="alternate" hreflang="x-default" href="https://readygate.dev/write-tickets-developers-can-build.html">
+<meta property="og:title" content="How do I write tickets developers don&#x27;t send back?">
+<meta property="og:description" content="Tickets come back when they hide an open product decision or describe a product that doesn&#x27;t match the code. Close both gaps before writing. Checklist and example inside.">
+<meta property="og:url" content="https://readygate.dev/write-tickets-developers-can-build.html">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#FBFCFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#071417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head scrolled">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="icon.png" alt="">ReadyGate</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#how" class="hide-sm">How it works</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="fr/ecrire-des-tickets-prets-pour-les-developpeurs.html" hreflang="fr" lang="fr">Français</a>
+      <a class="btn btn-primary" href="index.html#pricing">Get Pro</a>
+    </nav>
+  </div>
+</header>
+<main class="legal guide">
+<article>
+<h1>How do I write tickets developers don&#x27;t send back?</h1>
+<p class="updated">Last updated: 18 December 2026</p>
+<p class="answer">Tickets come back with questions for two reasons: they leave a product decision open ("what should happen when…?"), or they describe the product differently from how the code actually works. To stop that, check the idea against the real code first, answer every open decision yourself, and only then write the ticket.</p>
+
+<h2>A checklist before you write</h2>
+<ol>
+<li><strong>Know how it works today.</strong> Read the code, or ask someone who can, before you describe a change to it. Many "small" features collide with a rule nobody remembered.</li>
+<li><strong>List the decisions, not just the happy path.</strong> Failures, retries, empty states, permissions, what older data looks like. Each one is a product decision someone will otherwise make for you.</li>
+<li><strong>Check your team's standing decisions.</strong> If Finance already decided payouts are weekly, a ticket for "instant payouts" isn't a ticket, it's a conversation.</li>
+<li><strong>Write rules, then criteria.</strong> Number the business rules (BR-01, BR-02…) and make each acceptance criterion name the rule it proves.</li>
+<li><strong>Keep it testable from the screen.</strong> QA must be able to check every criterion without reading code.</li>
+<li><strong>Split big tickets.</strong> Around 3 to 8 acceptance criteria per ticket is a good size.</li>
+</ol>
+
+<h2>Why AI ticket writers make this worse</h2>
+<p>A language model asked for a ticket will always produce one. When the spec has a gap, it fills it with something plausible. The ticket reads as complete, so nobody notices that a product decision was invented until a developer or a customer hits it.</p>
+<p>ReadyGate, a free plugin for Claude Code, works the other way round. It reads the code first, lists the gaps, asks you one round of questions, and refuses to write while a decision is still open, or while one of your answers contradicts the code:</p>
+<div class="frag"><header><h3>The gate, from a real run</h3><p>The PM's answer promised an automatic retry. The code doesn't do that.</p></header><div class="out">I haven't written any tickets yet. Your answers create two decisions I can't make for you. "We will try again on &lt;next Monday&gt;" isn't true today: the weekly run only pays Pending payouts (<span class="ref">runPayouts.ts:7</span>), and nothing retries a Failed one automatically…</div></div>
+
+<h2>What the finished ticket looks like</h2>
+<p>An excerpt from the demo project: plain business language, numbered rules, and criteria that point back to them.</p>
+<pre># [Seller dashboard] Show Sellers why a payout failed
+
+## Business rules
+1. BR-01: Sellers see only the reason for the latest failed try, never earlier tries and never the bank's raw error message.
+2. BR-02: Once Staff press Retry, the Payout shows as a normal Pending Payout, with no reason.
+
+## Acceptance criteria
+- AC-01 (BR-01): Given a Failed Payout, when the Seller opens Payouts, then under "$&lt;amount&gt; · Failed" they see the plain reason and its next step, and no bank error text.
+- AC-02 (BR-01): Given a Payout that failed twice for different reasons, when the Seller opens Payouts, then they see only the latest reason.
+- AC-04 (standard): Given the Seller opens Payouts, when the page is loading, has no Payouts, or can't load, then they see a loading indicator, a "no payouts yet" message, or an error message with a way to try again.</pre>
+<p>Each ticket also has a user story, scope, a happy path and dev notes. They're written as Markdown files you can paste anywhere; ReadyGate Pro can push them to Jira, Linear or GitHub Issues for you.</p>
+
+</article>
+<section class="closer guide-closer">
+  <h2>Try it on the demo project</h2>
+  <p>The free plugin installs with one command. Pro adds the tracker, prototype and review steps for $49, once.</p>
+  <div class="actions">
+    <a class="btn btn-on btn-lg" href="https://github.com/readygatedev/readygate">Install free</a>
+    <a class="btn btn-line btn-lg" href="index.html#pricing">Get Pro · $49</a>
+  </div>
+</section>
+<nav class="related" aria-label="Related questions">
+<h2>Related questions</h2>
+<ul><li><a href="claude-code-for-product-managers.html">Can a product manager use Claude Code?</a></li><li><a href="acceptance-criteria-given-when-then.html">How do I write Given/When/Then acceptance criteria QA can test?</a></li><li><a href="check-a-feature-against-the-codebase.html">How can a PM check if a feature fits the existing code?</a></li><li><a href="faq.html">ReadyGate: questions and answers</a></li></ul>
+</nav>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html"><img src="icon.png" alt="">ReadyGate</a>
+      <p>© 2026 Ayoub Ben Thabet · <a href="mailto:hello@readygate.dev">hello@readygate.dev</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/readygatedev/readygate">GitHub</a>
+      <a href="faq.html">FAQ</a>
+      <a href="terms.html">Terms</a>
+      <a href="refunds.html">Refunds</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0028ed76fff44335a7843c772f179ddd"}'></script>
+</body>
+</html>

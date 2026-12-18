@@ -364,3 +364,27 @@ section.block { padding: 120px 0 0; }
   .term { padding: 18px 16px; font-size: 12.5px; }
   .ticket { padding: 20px 18px; }
 }
+
+/* Guide pages (problem-first answers, EN + FR) */
+.guide .answer { font-size: 19px; line-height: 1.55; color: var(--ink); margin: 0 0 8px; }
+.guide h2 { font-size: 22px; margin-top: 48px; }
+.guide ol { padding-left: 22px; }
+.guide li { margin: 6px 0; }
+.guide .frag { margin: 24px 0; }
+.guide .frag .out { margin-top: 0; }
+.guide pre { background: var(--paper); color: #172A2F; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 20px 22px; margin: 20px 0; overflow-x: auto; font: 400 13px/1.65 "JetBrains Mono", ui-monospace, monospace; white-space: pre-wrap; }
+.guide .guide-closer { margin-top: 72px; }
+.guide .related { margin-top: 56px; }
+.guide .related h2 { font-size: 17px; margin: 0 0 8px; }
+.guide .related ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.guide .related li { margin: 0; border-bottom: 1px solid var(--line); }
+.guide .related a { display: block; padding: 12px 0; color: var(--ink-2); text-decoration: none; }
+.guide .related a:hover { color: var(--brand); }
+@media (max-width: 640px) {
+  .guide { padding-top: 40px; }
+  .guide .answer { font-size: 17px; }
+  .guide .guide-closer { margin-left: -24px; margin-right: -24px; }
+}
+.faq-more { max-width: 760px; margin: 24px auto 0; color: var(--ink-2); font-size: 15px; }
+.guide .guide-closer h2 { margin-top: 0; font-size: clamp(28px, 3.6vw, 40px); }
+.guide .guide-closer p { color: color-mix(in srgb, var(--on-brand) 84%, transparent); }

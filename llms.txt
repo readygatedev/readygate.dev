@@ -1,0 +1,52 @@
+# ReadyGate
+
+> ReadyGate is a plugin for Claude Code (Anthropic's AI coding assistant) for product managers and product owners. It checks a feature idea against the real codebase, asks the PM only the product questions they must answer, then writes Markdown tickets developers can build and QA can test. It won't write a ticket while a product decision is open, and every claim it makes about the code cites the file and line it read.
+
+## What goes in, what comes out
+
+- In: a feature idea in plain language, plus the product's code repository (read-only), or a product brief when there is no code yet.
+- Out: a fit verdict (Already exists / Fits / Fits, with changes / Doesn't fit as described / Blocked), the list of open product decisions, then ticket files with a user story, scope, numbered business rules (BR-01…), Given/When/Then acceptance criteria (AC-01…), a happy path and dev notes.
+- Tickets are Markdown files in `pm/tickets/<feature>/`. The ticket language is configurable (`language` in `pm.config.yaml`).
+
+## Commands
+
+- Free: `/pm-init` (setup), `/pm-discover <idea>` (fit check or "how does this work today?"), `/pm-ticket <feature>` (gap analysis, one round of questions, tickets after the PM says "generate"), `/pm-new` (idea to product brief), `/pm-backlog` (first version split into features in build order).
+- Pro: `/pm-push` (Jira, Linear or GitHub Issues, after a dry run), `/pm-board` (tickets out of sync with the tracker), `/pm-prototype` (mockup, mock-data UI and screenshots), `/pm-review` (A to D grade of shipped code against each ticket's rules), and hooks that enforce the gates.
+
+## Install
+
+- Requires Claude Code (paid Claude plan or API key), git and python3. Pro screenshots also need Chrome.
+- `/plugin install readygate --marketplace readygatedev/readygate`
+
+## Pricing
+
+- Core plugin: free, open source, MIT license: https://github.com/readygatedev/readygate
+- ReadyGate Pro: $49 one-time, per person, updates for 0.x and 1.x. Delivered as access to a private GitHub repository (GitHub username entered at checkout). Payment by Paddle. 14-day refunds; a refund ends the license.
+- Running cost: uses the buyer's own Claude Code plan. On API pricing, a feature from idea to tickets typically costs $1–4; a single fit check about $0.30–0.70.
+
+## Limits and privacy
+
+- Never changes product code: the product repository stays read-only (no commits, branches or edits).
+- No servers of its own; sends nothing to its maker. Code is handled by Claude Code under Anthropic's terms.
+- Not a code generator: it writes specs and tickets for a development team.
+
+## Guides
+
+- [Can a product manager use Claude Code?](https://readygate.dev/claude-code-for-product-managers.html)
+- [How do I write tickets developers don't send back?](https://readygate.dev/write-tickets-developers-can-build.html)
+- [How do I write Given/When/Then acceptance criteria QA can test?](https://readygate.dev/acceptance-criteria-given-when-then.html)
+- [How can a PM check if a feature fits the existing code?](https://readygate.dev/check-a-feature-against-the-codebase.html)
+- [FAQ](https://readygate.dev/faq.html)
+
+## En français
+
+- [Un product manager peut-il utiliser Claude Code ?](https://readygate.dev/fr/claude-code-pour-product-managers.html)
+- [Comment écrire des tickets que les développeurs ne renvoient pas ?](https://readygate.dev/fr/ecrire-des-tickets-prets-pour-les-developpeurs.html)
+- [Critères d'acceptation Given/When/Then testables](https://readygate.dev/fr/criteres-d-acceptation-given-when-then.html)
+- [Vérifier qu'une fonctionnalité colle au code existant](https://readygate.dev/fr/verifier-une-fonctionnalite-dans-le-code.html)
+- [FAQ](https://readygate.dev/fr/faq.html)
+
+## Contact
+
+- Maker: Ayoub Ben Thabet, Tunisia. hello@readygate.dev
+- Site: https://readygate.dev

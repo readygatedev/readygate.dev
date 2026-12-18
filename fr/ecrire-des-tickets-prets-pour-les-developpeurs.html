@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment écrire des tickets que les développeurs ne renvoient pas ? · ReadyGate</title>
+<meta name="description" content="Un ticket revient quand il laisse une décision produit ouverte ou décrit un produit différent du code. Fermez ces deux trous avant d&#x27;écrire. Check-list et exemple.">
+<link rel="canonical" href="https://readygate.dev/fr/ecrire-des-tickets-prets-pour-les-developpeurs.html">
+<link rel="alternate" hreflang="en" href="https://readygate.dev/write-tickets-developers-can-build.html">
+<link rel="alternate" hreflang="fr" href="https://readygate.dev/fr/ecrire-des-tickets-prets-pour-les-developpeurs.html">
+<link rel="alternate" hreflang="x-default" href="https://readygate.dev/write-tickets-developers-can-build.html">
+<meta property="og:title" content="Comment écrire des tickets que les développeurs ne renvoient pas ?">
+<meta property="og:description" content="Un ticket revient quand il laisse une décision produit ouverte ou décrit un produit différent du code. Fermez ces deux trous avant d&#x27;écrire. Check-list et exemple.">
+<meta property="og:url" content="https://readygate.dev/fr/ecrire-des-tickets-prets-pour-les-developpeurs.html">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#FBFCFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#071417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-head scrolled">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../icon.png" alt="">ReadyGate</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#how" class="hide-sm">Fonctionnement</a>
+      <a href="../index.html#pricing">Tarifs</a>
+      <a href="../write-tickets-developers-can-build.html" hreflang="en" lang="en">English</a>
+      <a class="btn btn-primary" href="../index.html#pricing">Pro</a>
+    </nav>
+  </div>
+</header>
+<main class="legal guide">
+<article>
+<h1>Comment écrire des tickets que les développeurs ne renvoient pas ?</h1>
+<p class="updated">Mis à jour le 18 décembre 2026</p>
+<p class="answer">Un ticket revient avec des questions pour deux raisons : il laisse une décision produit ouverte (« que se passe-t-il quand… ? »), ou il décrit le produit autrement que ce que fait vraiment le code. Pour l'éviter : vérifiez l'idée dans le vrai code, tranchez vous-même chaque décision ouverte, et seulement ensuite écrivez le ticket.</p>
+
+<h2>Check-list avant d'écrire</h2>
+<ol>
+<li><strong>Sachez comment ça marche aujourd'hui.</strong> Lisez le code, ou demandez à quelqu'un qui le peut, avant de décrire un changement. Beaucoup de « petites » fonctionnalités se heurtent à une règle que personne n'avait en tête.</li>
+<li><strong>Listez les décisions, pas seulement le cas nominal.</strong> Échecs, nouvelles tentatives, écrans vides, droits d'accès, anciennes données. Chacune est une décision produit que quelqu'un prendra à votre place sinon.</li>
+<li><strong>Vérifiez les décisions déjà prises par l'équipe.</strong> Si la finance a décidé que les virements sont hebdomadaires, un ticket « virement instantané » n'est pas un ticket, c'est une discussion.</li>
+<li><strong>Écrivez les règles, puis les critères.</strong> Numérotez les règles métier (BR-01, BR-02…) et indiquez dans chaque critère d'acceptation la règle qu'il prouve.</li>
+<li><strong>Restez testable depuis l'écran.</strong> La QA doit pouvoir vérifier chaque critère sans lire le code.</li>
+<li><strong>Découpez les gros tickets.</strong> 3 à 8 critères d'acceptation par ticket, c'est une bonne taille.</li>
+</ol>
+
+<h2>Pourquoi les générateurs de tickets IA aggravent le problème</h2>
+<p>Un modèle de langage à qui on demande un ticket en produit toujours un. Quand la spec a un trou, il le comble avec quelque chose de plausible. Le ticket a l'air complet, donc personne ne remarque qu'une décision produit a été inventée, jusqu'à ce qu'un développeur ou un client tombe dessus.</p>
+<p>ReadyGate, un plugin gratuit pour Claude Code, fait l'inverse. Il lit d'abord le code, liste les trous, vous pose une seule série de questions, et refuse d'écrire tant qu'une décision reste ouverte ou qu'une de vos réponses contredit le code :</p>
+<div class="frag"><header><h3>Le garde-fou, sur un vrai passage (en anglais)</h3><p>La réponse du PM promettait une nouvelle tentative automatique. Le code ne fait pas ça.</p></header><div class="out">I haven't written any tickets yet. Your answers create two decisions I can't make for you. "We will try again on &lt;next Monday&gt;" isn't true today: the weekly run only pays Pending payouts (<span class="ref">runPayouts.ts:7</span>), and nothing retries a Failed one automatically…</div></div>
+
+<h2>À quoi ressemble le ticket final</h2>
+<p>Extrait du projet de démo, traduit de l'anglais : langage métier, règles numérotées, et critères qui y renvoient.</p>
+<pre># [Tableau de bord vendeur] Montrer au vendeur pourquoi un virement a échoué
+
+## Règles métier
+1. BR-01 : le vendeur voit seulement la raison de la dernière tentative échouée, jamais les tentatives précédentes, ni le message d'erreur brut de la banque.
+2. BR-02 : dès que l'équipe clique sur Réessayer, le virement redevient un virement « En attente » normal, sans raison affichée.
+
+## Critères d'acceptation
+- AC-01 (BR-01) : Étant donné un virement échoué, quand le vendeur ouvre Virements, alors sous « &lt;montant&gt; · Échoué » il voit la raison en clair et l'étape suivante, sans texte d'erreur bancaire.
+- AC-02 (BR-01) : Étant donné un virement qui a échoué deux fois pour des raisons différentes, quand le vendeur ouvre Virements, alors il ne voit que la dernière raison.
+- AC-04 (standard) : Étant donné que le vendeur ouvre Virements, quand la page charge, est vide ou ne peut pas se charger, alors il voit un indicateur de chargement, un message « aucun virement pour l'instant » ou un message d'erreur avec un moyen de réessayer.</pre>
+<p>Chaque ticket contient aussi une user story, le périmètre, le cas nominal et des notes pour les développeurs. Ce sont des fichiers Markdown à coller où vous voulez ; ReadyGate Pro peut les envoyer pour vous vers Jira, Linear ou GitHub Issues. La langue des tickets se règle dans la configuration du projet.</p>
+
+</article>
+<section class="closer guide-closer">
+  <h2>Essayez-le sur le projet de démo</h2>
+  <p>Le plugin gratuit s'installe en une commande. Pro ajoute l'envoi vers votre outil de tickets, le prototype et la revue, pour 49 $ en une fois.</p>
+  <div class="actions">
+    <a class="btn btn-on btn-lg" href="https://github.com/readygatedev/readygate">Installer (gratuit)</a>
+    <a class="btn btn-line btn-lg" href="../index.html#pricing">Pro · 49 $</a>
+  </div>
+</section>
+<nav class="related" aria-label="Questions liées">
+<h2>Questions liées</h2>
+<ul><li><a href="../fr/claude-code-pour-product-managers.html">Un product manager peut-il utiliser Claude Code ?</a></li><li><a href="../fr/criteres-d-acceptation-given-when-then.html">Comment écrire des critères d&#x27;acceptation Given/When/Then testables ?</a></li><li><a href="../fr/verifier-une-fonctionnalite-dans-le-code.html">Comment vérifier qu&#x27;une fonctionnalité colle au code existant ?</a></li><li><a href="../fr/faq.html">ReadyGate : questions et réponses</a></li></ul>
+</nav>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="../index.html"><img src="../icon.png" alt="">ReadyGate</a>
+      <p>© 2026 Ayoub Ben Thabet · <a href="mailto:hello@readygate.dev">hello@readygate.dev</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/readygatedev/readygate">GitHub</a>
+      <a href="../fr/faq.html">FAQ</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../refunds.html">Refunds</a>
+      <a href="../privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0028ed76fff44335a7843c772f179ddd"}'></script>
+</body>
+</html>

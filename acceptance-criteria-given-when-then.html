@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do I write Given/When/Then acceptance criteria QA can test? · ReadyGate</title>
+<meta name="description" content="Write one numbered business rule per decision, then one Given/When/Then criterion per rule, observable from the screen. Real examples, including the loading, empty and error states.">
+<link rel="canonical" href="https://readygate.dev/acceptance-criteria-given-when-then.html">
+<link rel="alternate" hreflang="en" href="https://readygate.dev/acceptance-criteria-given-when-then.html">
+<link rel="alternate" hreflang="fr" href="https://readygate.dev/fr/criteres-d-acceptation-given-when-then.html">
+<link rel="alternate" hreflang="x-default" href="https://readygate.dev/acceptance-criteria-given-when-then.html">
+<meta property="og:title" content="How do I write Given/When/Then acceptance criteria QA can test?">
+<meta property="og:description" content="Write one numbered business rule per decision, then one Given/When/Then criterion per rule, observable from the screen. Real examples, including the loading, empty and error states.">
+<meta property="og:url" content="https://readygate.dev/acceptance-criteria-given-when-then.html">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#FBFCFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#071417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head scrolled">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="icon.png" alt="">ReadyGate</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#how" class="hide-sm">How it works</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="fr/criteres-d-acceptation-given-when-then.html" hreflang="fr" lang="fr">Français</a>
+      <a class="btn btn-primary" href="index.html#pricing">Get Pro</a>
+    </nav>
+  </div>
+</header>
+<main class="legal guide">
+<article>
+<h1>How do I write Given/When/Then acceptance criteria QA can test?</h1>
+<p class="updated">Last updated: 18 December 2026</p>
+<p class="answer">Write the business rules first, then one Given/When/Then criterion for each rule: Given a starting situation, When the user does something, Then they see a specific, observable result. A criterion is testable when QA can check it from the screen, without reading code and without asking you what you meant.</p>
+
+<h2>The format</h2>
+<ul>
+<li><strong>Given</strong>: the state before the action. "Given a Payout that failed twice for different reasons".</li>
+<li><strong>When</strong>: one action by one person. "When the Seller opens Payouts".</li>
+<li><strong>Then</strong>: what they see or can do, in words QA can compare to the screen. "Then they see only the latest reason".</li>
+</ul>
+
+<h2>Rules first, then criteria</h2>
+<p>Number the business rules (BR-01, BR-02…). Each acceptance criterion names the rule it proves. A rule without a criterion isn't tested; a criterion without a rule is a decision you haven't written down.</p>
+<pre># [Seller dashboard] Show Sellers why a payout failed
+
+## Business rules
+1. BR-01: Sellers see only the reason for the latest failed try, never earlier tries and never the bank's raw error message.
+2. BR-02: Once Staff press Retry, the Payout shows as a normal Pending Payout, with no reason.
+
+## Acceptance criteria
+- AC-01 (BR-01): Given a Failed Payout, when the Seller opens Payouts, then under "$&lt;amount&gt; · Failed" they see the plain reason and its next step, and no bank error text.
+- AC-02 (BR-01): Given a Payout that failed twice for different reasons, when the Seller opens Payouts, then they see only the latest reason.
+- AC-04 (standard): Given the Seller opens Payouts, when the page is loading, has no Payouts, or can't load, then they see a loading indicator, a "no payouts yet" message, or an error message with a way to try again.</pre>
+
+<h2>The states people forget</h2>
+<p>Most bugs found late come from screens nobody described: loading, empty, and failed to load. Add one standard criterion for them on every ticket that shows data, as AC-04 does above.</p>
+
+<h2>Signs a criterion isn't testable</h2>
+<ul>
+<li>It says "should work correctly", "user-friendly" or "fast" without a number.</li>
+<li>It mentions code: field names, endpoints, database tables. That belongs in the dev notes.</li>
+<li>It has two Whens. Split it.</li>
+<li>QA would have to ask you what the expected result is.</li>
+</ul>
+
+<h2>Generating them from your real product</h2>
+<p>ReadyGate, a free plugin for Claude Code, writes tickets in this format after checking your idea against the code. An acceptance criterion QA can't check from the screen is rewritten or flagged, never shipped. Every criterion is tied to a rule or tagged <code>(standard)</code>.</p>
+
+</article>
+<section class="closer guide-closer">
+  <h2>Try it on the demo project</h2>
+  <p>The free plugin installs with one command. Pro adds the tracker, prototype and review steps for $49, once.</p>
+  <div class="actions">
+    <a class="btn btn-on btn-lg" href="https://github.com/readygatedev/readygate">Install free</a>
+    <a class="btn btn-line btn-lg" href="index.html#pricing">Get Pro · $49</a>
+  </div>
+</section>
+<nav class="related" aria-label="Related questions">
+<h2>Related questions</h2>
+<ul><li><a href="claude-code-for-product-managers.html">Can a product manager use Claude Code?</a></li><li><a href="write-tickets-developers-can-build.html">How do I write tickets developers don&#x27;t send back?</a></li><li><a href="check-a-feature-against-the-codebase.html">How can a PM check if a feature fits the existing code?</a></li><li><a href="faq.html">ReadyGate: questions and answers</a></li></ul>
+</nav>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html"><img src="icon.png" alt="">ReadyGate</a>
+      <p>© 2026 Ayoub Ben Thabet · <a href="mailto:hello@readygate.dev">hello@readygate.dev</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/readygatedev/readygate">GitHub</a>
+      <a href="faq.html">FAQ</a>
+      <a href="terms.html">Terms</a>
+      <a href="refunds.html">Refunds</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0028ed76fff44335a7843c772f179ddd"}'></script>
+</body>
+</html>

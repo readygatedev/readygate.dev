@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment écrire des critères d&#x27;acceptation Given/When/Then testables ? · ReadyGate</title>
+<meta name="description" content="Une règle métier numérotée par décision, puis un critère Given/When/Then par règle, observable à l&#x27;écran. Exemples réels, y compris les états chargement, vide et erreur.">
+<link rel="canonical" href="https://readygate.dev/fr/criteres-d-acceptation-given-when-then.html">
+<link rel="alternate" hreflang="en" href="https://readygate.dev/acceptance-criteria-given-when-then.html">
+<link rel="alternate" hreflang="fr" href="https://readygate.dev/fr/criteres-d-acceptation-given-when-then.html">
+<link rel="alternate" hreflang="x-default" href="https://readygate.dev/acceptance-criteria-given-when-then.html">
+<meta property="og:title" content="Comment écrire des critères d&#x27;acceptation Given/When/Then testables ?">
+<meta property="og:description" content="Une règle métier numérotée par décision, puis un critère Given/When/Then par règle, observable à l&#x27;écran. Exemples réels, y compris les états chargement, vide et erreur.">
+<meta property="og:url" content="https://readygate.dev/fr/criteres-d-acceptation-given-when-then.html">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#FBFCFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#071417" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-head scrolled">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../icon.png" alt="">ReadyGate</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#how" class="hide-sm">Fonctionnement</a>
+      <a href="../index.html#pricing">Tarifs</a>
+      <a href="../acceptance-criteria-given-when-then.html" hreflang="en" lang="en">English</a>
+      <a class="btn btn-primary" href="../index.html#pricing">Pro</a>
+    </nav>
+  </div>
+</header>
+<main class="legal guide">
+<article>
+<h1>Comment écrire des critères d&#x27;acceptation Given/When/Then testables ?</h1>
+<p class="updated">Mis à jour le 18 décembre 2026</p>
+<p class="answer">Écrivez d'abord les règles métier, puis un critère Given/When/Then (Étant donné / Quand / Alors) pour chaque règle : étant donné une situation de départ, quand l'utilisateur fait une action, alors il voit un résultat précis et observable. Un critère est testable quand la QA peut le vérifier depuis l'écran, sans lire le code et sans vous demander ce que vous vouliez dire.</p>
+
+<h2>Le format</h2>
+<ul>
+<li><strong>Given (Étant donné)</strong> : l'état avant l'action. « Étant donné un virement qui a échoué deux fois pour des raisons différentes ».</li>
+<li><strong>When (Quand)</strong> : une seule action, par une seule personne. « Quand le vendeur ouvre Virements ».</li>
+<li><strong>Then (Alors)</strong> : ce qu'il voit ou peut faire, en mots que la QA peut comparer à l'écran. « Alors il ne voit que la dernière raison ».</li>
+</ul>
+
+<h2>Les règles d'abord, les critères ensuite</h2>
+<p>Numérotez les règles métier (BR-01, BR-02…). Chaque critère d'acceptation cite la règle qu'il prouve. Une règle sans critère n'est pas testée ; un critère sans règle est une décision que vous n'avez pas écrite.</p>
+<p>Extrait du projet de démo, traduit de l'anglais :</p>
+<pre># [Tableau de bord vendeur] Montrer au vendeur pourquoi un virement a échoué
+
+## Règles métier
+1. BR-01 : le vendeur voit seulement la raison de la dernière tentative échouée, jamais les tentatives précédentes, ni le message d'erreur brut de la banque.
+2. BR-02 : dès que l'équipe clique sur Réessayer, le virement redevient un virement « En attente » normal, sans raison affichée.
+
+## Critères d'acceptation
+- AC-01 (BR-01) : Étant donné un virement échoué, quand le vendeur ouvre Virements, alors sous « &lt;montant&gt; · Échoué » il voit la raison en clair et l'étape suivante, sans texte d'erreur bancaire.
+- AC-02 (BR-01) : Étant donné un virement qui a échoué deux fois pour des raisons différentes, quand le vendeur ouvre Virements, alors il ne voit que la dernière raison.
+- AC-04 (standard) : Étant donné que le vendeur ouvre Virements, quand la page charge, est vide ou ne peut pas se charger, alors il voit un indicateur de chargement, un message « aucun virement pour l'instant » ou un message d'erreur avec un moyen de réessayer.</pre>
+
+<h2>Les états qu'on oublie</h2>
+<p>La plupart des bugs découverts tard viennent d'écrans que personne n'a décrits : chargement, liste vide, échec du chargement. Ajoutez un critère standard pour eux sur chaque ticket qui affiche des données, comme AC-04 ci-dessus.</p>
+
+<h2>Les signes qu'un critère n'est pas testable</h2>
+<ul>
+<li>Il dit « doit fonctionner correctement », « ergonomique » ou « rapide » sans chiffre.</li>
+<li>Il parle de code : noms de champs, endpoints, tables. Ça va dans les notes pour les développeurs.</li>
+<li>Il contient deux « Quand ». Découpez-le.</li>
+<li>La QA devrait vous demander quel est le résultat attendu.</li>
+</ul>
+
+<h2>Les générer à partir de votre vrai produit</h2>
+<p>ReadyGate, un plugin gratuit pour Claude Code, écrit les tickets dans ce format après avoir vérifié votre idée dans le code. Un critère que la QA ne peut pas vérifier depuis l'écran est réécrit ou signalé, jamais livré tel quel. Chaque critère est rattaché à une règle ou marqué <code>(standard)</code>.</p>
+
+</article>
+<section class="closer guide-closer">
+  <h2>Essayez-le sur le projet de démo</h2>
+  <p>Le plugin gratuit s'installe en une commande. Pro ajoute l'envoi vers votre outil de tickets, le prototype et la revue, pour 49 $ en une fois.</p>
+  <div class="actions">
+    <a class="btn btn-on btn-lg" href="https://github.com/readygatedev/readygate">Installer (gratuit)</a>
+    <a class="btn btn-line btn-lg" href="../index.html#pricing">Pro · 49 $</a>
+  </div>
+</section>
+<nav class="related" aria-label="Questions liées">
+<h2>Questions liées</h2>
+<ul><li><a href="../fr/claude-code-pour-product-managers.html">Un product manager peut-il utiliser Claude Code ?</a></li><li><a href="../fr/ecrire-des-tickets-prets-pour-les-developpeurs.html">Comment écrire des tickets que les développeurs ne renvoient pas ?</a></li><li><a href="../fr/verifier-une-fonctionnalite-dans-le-code.html">Comment vérifier qu&#x27;une fonctionnalité colle au code existant ?</a></li><li><a href="../fr/faq.html">ReadyGate : questions et réponses</a></li></ul>
+</nav>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="../index.html"><img src="../icon.png" alt="">ReadyGate</a>
+      <p>© 2026 Ayoub Ben Thabet · <a href="mailto:hello@readygate.dev">hello@readygate.dev</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/readygatedev/readygate">GitHub</a>
+      <a href="../fr/faq.html">FAQ</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../refunds.html">Refunds</a>
+      <a href="../privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0028ed76fff44335a7843c772f179ddd"}'></script>
+</body>
+</html>
